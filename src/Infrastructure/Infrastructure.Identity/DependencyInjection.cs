@@ -48,6 +48,7 @@ public static partial class DependencyInjection
             });
 
         services.AddScoped<IAuthenticationService, AuthenticationService>();
+        services.AddScoped<ITokenService, TokenService>();
 
         return services;
     }

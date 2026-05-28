@@ -1,3 +1,9 @@
 namespace Infrastructure.Identity.Helper;
 
-public record Jwt(string Key, string Issuer, string Audience, double DurationInDays);
+public class Jwt
+{
+    public string Key { get; init; } 
+    public string Issuer { get; init; } 
+    public string Audience { get; init; } 
+    public int AccessTokenMinutes { get; init; } 
+}

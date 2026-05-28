@@ -1,4 +1,4 @@
-namespace WepAPI.Controllers;
+namespace WebAPI.Controllers;
 
 using MediatR;
 using Microsoft.AspNetCore.Mvc;

@@ -1,3 +1,4 @@
+using Infrastructure.Shared;
 using Infrastructure.Persistence;
 
 namespace WebAPI;
@@ -21,7 +22,8 @@ public class Program {
         builder.Services
             .AddApplication()
             .AddInfrastructurePersistence(builder.Configuration)
-            .AddInfrastructureIdentity(builder.Configuration);
+            .AddInfrastructureIdentity(builder.Configuration)
+            .AddSharedInfrastructure(builder.Configuration);
         
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
         builder.Services.AddEndpointsApiExplorer();

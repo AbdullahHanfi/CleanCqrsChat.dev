@@ -15,6 +15,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<MessageAttachment> MessageAttachments { get; set; } = null!;
     public DbSet<MessageReaction> MessageReactions { get; set; } = null!;
     public DbSet<MessageDelivery> MessageDeliveries { get; set; } = null!;
+    public DbSet<EmailVerificationToken> EmailVerificationTokens { get; set; } = null!;
 
     public async Task<int> CompleteAsync()
     {
