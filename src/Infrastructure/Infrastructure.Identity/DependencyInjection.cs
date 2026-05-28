@@ -21,7 +21,7 @@ public static partial class DependencyInjection
                           ?? throw new InvalidOperationException("JWT settings are not configured in appsettings.json.");
 
         services.AddIdentity<ApplicationUser, ApplicationRole>()
-            .AddEntityFrameworkStores<AuthDbContext>()
+            .AddEntityFrameworkStores<ApplicationDbContext>()
             .AddDefaultTokenProviders();
 
         services.AddAuthentication(options =>

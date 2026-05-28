@@ -1,7 +1,7 @@
 # 📱 MyChatApp
 
 A modern real-time chat application built with **.NET**, following **Clean Architecture** principles.  
-It supports **real-time messaging** with SignalR, authentication with **JWT & Identity**, **MongoDB persistence**, and integrations like **Redis caching** and **Hangfire jobs**.
+It supports **real-time messaging** with SignalR, authentication with **JWT & Identity**, **SQL Server persistence with EF Core**, and integrations like **Redis caching** and **Hangfire jobs**.
 
 ## 📂 Project Structure
 
@@ -55,9 +55,9 @@ The solution follows **Clean Architecture** and **CQRS** with **MediatR**.
 
 -   **Persistence**
     
-    -   MongoDB repositories (`MongoDbChatRepository`)
+    -   EF Core repositories (`ChatRepository`, `MessageRepository`)
         
-    -   EF Core + Identity (`ApplicationDbContext`)
+    -   EF Core + Identity Unified (`ApplicationDbContext`)
         
     -   SQL migrations
         
@@ -94,9 +94,7 @@ The solution follows **Clean Architecture** and **CQRS** with **MediatR**.
     
 -   💬 **Real-time chat** (SignalR for groups & 1-to-1 messaging)
     
--   📦 **MongoDB persistence** for chat data
-    
--   🗄️ **SQL Server with EF Core** for user & role management
+-   📦 **Unified SQL Server persistence** with EF Core for all domain entities (Chats, Messages, Users, etc.)
     
 -   🚀 **CQRS with MediatR** for clean use case separation
     
