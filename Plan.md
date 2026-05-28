@@ -1,4 +1,4 @@
-﻿## 1. System Overview & Architectural Context
+## 1. System Overview & Architectural Context
 **Framework:** ASP.NET Core Web API
 **Data Access:** Entity Framework Core
 **Architecture Style:** Clean Architecture (Domain, Application, Infrastructure, Presentation/API)
@@ -68,3 +68,10 @@ When generating code for these stories, the AI Agent MUST adhere to the followin
 2. **Entity Framework Core:** Use EF Core for all database operations. Ensure proper configuration of the `RefreshTokens` table (e.g., one-to-many relationship with the User entity).
 3. **Separation of Concerns:** Do not put business logic inside `AuthController`. Keep controllers thin and delegate logic to the Application layer.
 4. **Security First:** Ensure refresh tokens are hashed before storing in the database. Ensure the API checks the `RevokedAt` flag during token rotation to prevent reuse of compromised tokens.
+
+---
+
+## 5. Deep Review Fixes (Post-Implementation)
+During a deep review of the implementation, the following critical bugs were identified and fixed to adhere strictly to the guidelines above:
+1. **EF Core Eager Loading Bug**: Fixed a critical issue where `ApplicationUser.RefreshTokens` navigation properties were not loaded, causing `NullReferenceException` and preventing old tokens from being revoked. `.Include(u => u.RefreshTokens)` was added to ensure correct behavior.
+2. **ObjectDisposedException Risk**: Removed a background `Task.Run` in `RegisterCommandHandler` that was dangerously keeping the scoped `ApplicationDbContext` open past the HTTP request lifecycle. Verification email processes are now awaited synchronously to ensure stability.
