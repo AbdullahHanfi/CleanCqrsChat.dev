@@ -1,13 +1,15 @@
-# Set default behavior to automatic text normalization
+# Set default behavior to automatic text normalization (LF in Git, native on disk)
 * text=auto
 
-# Enforce LF (Linux) line endings for all codebase text files
-*.cs text eol=lf
-*.csproj text eol=lf
-*.sln text eol=lf
-*.md text eol=lf
-*.json text eol=lf
-*.yml text eol=lf
-*.yaml text eol=lf
-.gitignore text eol=lf
-.gitattributes text eol=lf
+# C# and Solution files with proper diff engine configuration
+*.cs text diff=csharp
+*.csproj text
+*.sln text
+
+# Text-based configurations and documentation
+*.md text
+*.json text
+*.yml text
+*.yaml text
+.gitignore text
+.gitattributes text
