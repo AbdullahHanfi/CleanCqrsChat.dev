@@ -13,11 +13,13 @@
 
 # Visual Studio 2015 cache/options directory
 .vs/
+.vscode/
 
 # Rider specific
 .idea/
 *.sln.iml
 riderModule.iml
+*.DotSettings.user
 
 # ReSharper specific
 /_ReSharper*/
